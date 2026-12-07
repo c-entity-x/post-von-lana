@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post von Lana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech, warm, ein Hund schreibt Post
+   IDEA: ein Brief mit Pfoten-Siegel, dann ein Verhör, dann die Auflösung
+   PICTURE: wackelnder Umschlag mit orangem Siegel (Lanas Halsband)
+   COLOUR and TYPE: Tannengrün, Gold, Halsband-Orange; Fraunces + Inter
+   LAYOUT: eine Handy-Spalte, ein Bildschirm pro Schritt */
+:root{color-scheme:dark;--bg:#12332B;--ink:#F6F1E6;--gold:#D8B66A;--orange:#F0703A;--paper:#F6F1E6;--dark:#12332B;--muted:#D9E2DD;--brown:#7A5C1E}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.screen{min-height:100svh;max-width:480px;margin:0 auto;padding:40px 24px 32px;display:none;flex-direction:column;gap:18px}
+.screen.on{display:flex;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both}
+.kick{margin:0;font-size:13px;font-weight:600;color:var(--gold)}
+h1,h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+.btn{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--orange);color:var(--dark);font:700 17px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold);min-height:48px;font-size:15px;font-weight:600}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(110svh) rotate(540deg)}}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#env{justify-content:space-between;align-items:center;text-align:center;padding-top:56px}
+.envelope{position:relative;width:min(300px,82vw);aspect-ratio:3/2;border-radius:14px;background:var(--paper);box-shadow:0 18px 40px rgba(0,0,0,.35);animation:wobble 1.6s ease-in-out infinite;transform-origin:50% 80%}
+.flap{position:absolute;inset:0;border-radius:14px;background:#E9DFC9;clip-path:polygon(0 0,100% 0,50% 58%)}
+.seal{position:absolute;left:50%;top:46%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.to{position:absolute;left:0;right:0;bottom:16px;margin:0;font:italic 22px Fraunces,serif;color:var(--dark)}
+#env h1{font-size:36px}
+#env p.sub{margin:0;color:var(--muted)}
+</style>
+<section class="screen on" id="env">
+  <p class="kick">Eilpost zu Weihnachten</p>
+  <div class="envelope" role="img" aria-label="Umschlag mit Pfoten-Siegel">
+    <div class="flap"></div>
+    <div class="seal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#12332B" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><ellipse cx="5.5" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="9.5" cy="6.5" rx="1.8" ry="2.3"/><ellipse cx="14.5" cy="6.5" rx="1.8" ry="2.3"/><ellipse cx="18.5" cy="10.5" rx="1.8" ry="2.3"/></svg></div>
+    <p class="to">An Theresa</p>
+  </div>
+  <div style="display:grid;gap:12px">
+    <h1>Du hast Post. Mit Pfotenabdruck.</h1>
+    <p class="sub">Absender: unbekannt. Riecht verdächtig nach Leckerli.</p>
+  </div>
+  <button class="btn" id="bOpen">Umschlag aufreißen</button>
+</section>
+
+<style>
+.letter{flex:1;border-radius:20px;background:var(--paper);color:#1C2B26;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.letter .kick{color:var(--brown)}
+.letter h2{font-style:italic;font-size:32px;color:var(--dark)}
+.letter p{margin:0;line-height:1.55}
+.sig{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sig b{font:italic 400 28px Fraunces,serif;color:var(--dark)}
+.sig i{width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.sig span{font-size:13px;font-weight:600;color:var(--brown)}
+.ps{padding:12px 14px;border-radius:12px;background:#FCE3D8;font-size:15px;color:var(--dark)}
+</style>
+<section class="screen" id="let">
+  <article class="letter">
+    <p class="kick">Laudatio · Platz 1</p>
+    <h2>Liebe Theresa,</h2>
+    <p>ich habe das ganze Jahr genau hingeschaut, meistens vom Sofa aus: Bei Loyalität macht dir niemand etwas vor. Außer mir natürlich.</p>
+    <p>Danke für deine gute Laune und jeden Witz. Auch für die, die ich nicht verstehe.</p>
+    <p>Es gibt ein Doppelpack: etwas Feines für dich und etwas für mich. Ich teile nicht.</p>
+    <div class="sig"><b>Lana</b><i></i><span>Chief Happiness Officer</span></div>
+    <p class="ps"><strong>P.S. Plot-Twist:</strong> Mal ehrlich, ich bin ein Hund. Geschrieben und bezahlt hat das jemand anderes.</p>
+  </article>
+  <button class="btn" id="bGuess">Wer steckt dahinter?</button>
+</section>
+
+<style>
+#gue h2{font-size:30px}
+.hints{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.hints li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(246,241,230,.08);border:1px solid rgba(216,182,106,.35);font-size:15px;line-height:1.4;animation:pop .35s both}
+.hints em{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--dark);font:700 12px/24px Inter,sans-serif;text-align:center;font-style:normal}
+.bark{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--orange);color:var(--dark);font-weight:500;line-height:1.4;animation:pop .35s both}
+.bark b{font:600 18px Fraunces,serif;display:inline-block;animation:wag .5s ease-in-out infinite}
+.form{margin-top:auto;display:grid;gap:10px}
+.form label{font-size:14px;font-weight:600;color:var(--gold)}
+.form input{min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--gold);background:var(--paper);color:var(--dark);font:17px Inter,sans-serif}
+</style>
+<section class="screen" id="gue">
+  <p class="kick" id="att">Ermittlung läuft · Versuch 1</p>
+  <h2>Wer ist mein Komplize?</h2>
+  <ol class="hints" id="hints"></ol>
+  <div class="bark" id="bark" hidden><b>Lana:</b><p style="margin:0" id="msg"></p></div>
+  <form class="form" id="form" autocomplete="off">
+    <label for="guess">Dein Tipp</label>
+    <input id="guess" placeholder="Name eintippen …" enterkeyhint="send">
+    <button class="btn" type="submit">Tipp abgeben</button>
+    <button class="btn ghost" type="button" id="bGive" hidden>Ich geb auf. Sag’s mir, Lana.</button>
+  </form>
+</section>
+
+<style>
+#rev{justify-content:space-between;align-items:center;text-align:center;padding-top:64px;position:relative}
+.medal{width:176px;height:176px;border-radius:50%;border:3px solid var(--gold);display:grid;place-content:center;gap:6px;margin:0 auto}
+.medal span{font-size:12px;font-weight:600;color:var(--gold)}
+.medal b{font:italic 400 34px/1 Fraunces,serif}
+#rev h2{font-size:34px}
+#rev p{margin:0}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:0;width:8px;height:14px;border-radius:2px;animation:fall linear infinite}
+</style>
+<section class="screen" id="rev">
+  <div class="conf" id="conf" aria-hidden="true"></div>
+  <p class="kick" id="revK">Fall gelöst</p>
+  <div style="display:grid;gap:16px">
+    <div class="medal"><span>Komplize</span><b class="who"></b></div>
+    <h2 id="revT">Richtig geschnüffelt!</h2>
+    <p style="color:var(--muted)">Lana hat diktiert, <span class="who"></span> hat bezahlt. Frohe Weihnachten, Theresa, und danke für ein großartiges Jahr.</p>
+  </div>
+  <div style="width:100%;display:grid;gap:12px">
+    <p style="color:var(--gold);font-size:14px">Pfote drauf. Lana &amp; <span class="who"></span></p>
+    <button class="btn ghost" id="bAgain">Nochmal von vorn</button>
+  </div>
+</section>
+
+<script>
+{
+const HINTS=['Die Person hat öfter Jetlag als ich Leckerlis.','Spielt Padel und behauptet, jede Woche besser zu werden.','Sagt dieses Jahr vermutlich „Selamat Natal“ statt Frohe Weihnachten.','Hat den Laden gegründet, in dem du arbeitest. Deutlicher geht’s nicht, Theresa.'];
+const NOPES=['Wuff! Wuff! … Das war ein Nein.','*legt den Kopf schief* Falsche Fährte, Theresa.','*knurrt leise* Kalt. So kalt wie meine Pfoten beim Gassigehen.','*dreht sich dreimal im Kreis und legt sich hin* Nope.','*buddelt im Sofa* Ich such schon mal nach einem besseren Tipp für dich.','Falsch. Das kostet dich ein Leckerli.'];
+const COLORS=['#F0703A','#D8B66A','#F6F1E6','#FCE3D8'];
+const $=id=>document.getElementById(id);
+const K=[1071734355,2128919571];
+const hs=w=>{let x=5381;for(const c of w)x=((x*33)^c.charCodeAt(0))>>>0;return x};
+const N=()=>[...atob('c3VpbGVucm9D')].reverse().join('');
+let wrong=0;
+const show=id=>{for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)};
+const renderHints=()=>{
+  const n=Math.min(wrong+1,HINTS.length);
+  $('hints').innerHTML=HINTS.slice(0,n).map((t,i)=>'<li><em>'+(i+1)+'</em><span>'+t+'</span></li>').join('');
+  $('att').textContent='Ermittlung läuft · Versuch '+(wrong+1);
+  $('bGive').hidden=wrong<4;
+};
+const bark=t=>{const b=$('bark');b.hidden=false;$('msg').textContent=t;b.style.animation='none';void b.offsetWidth;b.style.animation=''};
+const reveal=solved=>{
+  for(const e of document.querySelectorAll('.who'))e.textContent=N();
+  $('revK').textContent=solved?'Fall gelöst':'Lana packt aus';
+  $('revT').textContent=solved?'Richtig geschnüffelt!':'Aufgeben ist auch eine Leistung.';
+  $('conf').innerHTML=Array.from({length:32},(_,i)=>'<i style="left:'+((i*37)%100)+'%;background:'+COLORS[i%4]+';animation-duration:'+(2.6+(i%5)*.5)+'s;animation-delay:'+((i*.23)%3).toFixed(2)+'s"></i>').join('');
+  show('rev');
+};
+$('bOpen').addEventListener('click',()=>show('let'));
+$('bGuess').addEventListener('click',()=>{renderHints();show('gue')});
+$('bGive').addEventListener('click',()=>reveal(false));
+$('bAgain').addEventListener('click',()=>{wrong=0;$('bark').hidden=true;$('guess').value='';show('env')});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=$('guess').value.trim().toLowerCase();
+  if(!g){bark('*wedelt erwartungsvoll* … Na? Ich warte.');return}
+  if(g.split(/[^a-zäöüß]+/).some(w=>K.includes(hs(w)))){reveal(true);return}
+  let m=NOPES[wrong%NOPES.length];
+  if(g.includes('lana'))m='Theresa. Ich bin ein Hund. Ich hab nicht mal Daumen.';
+  else if(/weihnachtsmann|santa|nikolaus/.test(g))m='*bellt den Kamin an* Der war’s nicht. Den hätte ich gehört.';
+  else if(g.includes('theresa'))m='*schnüffelt an dir* Du riechst nicht nach Geschenkpapier. Nein.';
+  wrong++;$('guess').value='';renderHints();bark(m);
+});
+}
+</script>
+</body>
+</html>
